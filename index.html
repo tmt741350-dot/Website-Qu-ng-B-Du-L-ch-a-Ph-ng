@@ -1,0 +1,905 @@
+
+
+<!DOCTYPE html>
+
+<html lang="vi">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Du lịch Vũng Tàu</title>
+
+<style>
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+body {
+
+    font-family: Arial, sans-serif;
+
+    background: #eaf5ff;
+
+    color: #263b55;
+
+    font-size: 13px;
+
+}
+
+/* THANH MENU */
+
+.navbar {
+
+    background: white;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 12px 25px;
+
+    border-bottom: 2px solid #d6eaff;
+
+    flex-wrap: wrap;
+
+}
+
+.logo {
+
+    color: #287bb9;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+}
+
+.navbar a {
+
+    color: #31516f;
+
+    text-decoration: none;
+
+    margin: 0 7px;
+
+    font-weight: bold;
+
+}
+
+.navbar a:hover {
+
+    color: #e78db3;
+
+}
+
+/* BANNER */
+
+.banner {
+
+    height: 300px;
+
+    background:
+
+    linear-gradient(to right,
+
+    rgba(20,70,130,0.65),
+
+    rgba(20,70,130,0.05)),
+
+    url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e");
+
+    background-size: cover;
+
+    background-position: center;
+
+    color: white;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    padding: 40px;
+
+}
+
+.banner h1 {
+
+    font-size: 40px;
+
+    font-family: Georgia, serif;
+
+    font-style: italic;
+
+    margin-bottom: 15px;
+
+}
+
+.banner p {
+
+    font-size: 17px;
+
+    margin-bottom: 20px;
+
+}
+
+.banner a {
+
+    background: #f28db5;
+
+    color: white;
+
+    text-decoration: none;
+
+    width: fit-content;
+
+    padding: 10px 20px;
+
+    border-radius: 20px;
+
+}
+
+/* BỐ CỤC 3 CỘT */
+
+.container {
+
+    width: 96%;
+
+    margin: 15px auto;
+
+}
+
+.main-layout {
+
+    display: grid;
+
+    grid-template-columns: 1.05fr 1.1fr 0.85fr;
+
+    gap: 12px;
+
+    align-items: start;
+
+}
+
+.column {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+}
+
+/* KHUNG NỘI DUNG */
+
+.box {
+
+    background: white;
+
+    border-radius: 15px;
+
+    padding: 12px;
+
+    box-shadow: 0 2px 6px #c8dfee;
+
+    border: 1px solid #d8eafa;
+
+}
+
+.title {
+
+    color: #287bb9;
+
+    font-size: 17px;
+
+    margin-bottom: 12px;
+
+    padding: 8px;
+
+    background: #fce8f2;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+}
+
+/* TOP 3 ĐỊA ĐIỂM */
+
+.places {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 7px;
+
+}
+
+.place {
+
+    text-align: center;
+
+    background: #f0f8ff;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+}
+
+.place img {
+
+    width: 100%;
+
+    height: 90px;
+
+    object-fit: cover;
+
+}
+
+.place h3 {
+
+    font-size: 12px;
+
+    color: #287bb9;
+
+    margin: 7px 3px;
+
+}
+
+.place p {
+
+    font-size: 11px;
+
+    padding: 0 5px 8px;
+
+    line-height: 1.4;
+
+}
+
+/* GÓP Ý */
+
+form label {
+
+    display: block;
+
+    margin-top: 8px;
+
+    color: #45627f;
+
+}
+
+input, textarea {
+
+    width: 100%;
+
+    padding: 8px;
+
+    border: 1px solid #c7dff0;
+
+    border-radius: 8px;
+
+    margin-top: 5px;
+
+    font-family: Arial;
+
+}
+
+button {
+
+    background: #f28db5;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 20px;
+
+    padding: 9px 20px;
+
+    margin-top: 10px;
+
+    cursor: pointer;
+
+}
+
+/* ẨM THỰC */
+
+.food {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-bottom: 12px;
+
+    align-items: center;
+
+}
+
+.food img {
+
+    width: 75px;
+
+    height: 65px;
+
+    border-radius: 10px;
+
+    object-fit: cover;
+
+}
+
+.food h3 {
+
+    color: #287bb9;
+
+    margin-bottom: 5px;
+
+    font-size: 13px;
+
+}
+
+.food p {
+
+    line-height: 1.5;
+
+    font-size: 12px;
+
+}
+
+/* LỊCH TRÌNH */
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 12px;
+
+}
+
+th {
+
+    background: #b7dcf7;
+
+    color: #234b70;
+
+}
+
+td, th {
+
+    border: 1px solid #d3e7f5;
+
+    padding: 8px;
+
+    text-align: left;
+
+}
+
+tr:nth-child(even) {
+
+    background: #f2f9ff;
+
+}
+
+/* LƯU Ý */
+
+.tips {
+
+    background: #fff1f7;
+
+    border-radius: 12px;
+
+    padding: 10px;
+
+}
+
+.tips li {
+
+    list-style: none;
+
+    margin: 9px 0;
+
+    line-height: 1.5;
+
+}
+
+.tips li::before {
+
+    content: "✔ ";
+
+    color: #ed85ae;
+
+    font-weight: bold;
+
+}
+
+/* BẢN ĐỒ */
+
+.map iframe {
+
+    width: 100%;
+
+    height: 180px;
+
+    border: 0;
+
+    border-radius: 10px;
+
+}
+
+/* LIÊN HỆ */
+
+.contact a {
+
+    display: block;
+
+    text-decoration: none;
+
+    color: #287bb9;
+
+    margin: 10px 0;
+
+}
+
+/* FOOTER */
+
+footer {
+
+    background: #245b91;
+
+    color: white;
+
+    padding: 15px;
+
+    text-align: center;
+
+    margin-top: 20px;
+
+    font-size: 12px;
+
+}
+
+/* ĐIỆN THOẠI */
+
+@media screen and (max-width: 800px) {
+
+    .main-layout {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .navbar {
+
+        flex-direction: column;
+
+        gap: 12px;
+
+    }
+
+    .banner h1 {
+
+        font-size: 28px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- MENU -->
+
+<header class="navbar">
+
+    <div class="logo">🌊 Vũng Tàu</div>
+
+    <nav>
+
+        <a href="#trangchu">⌂ Trang chủ</a>
+
+        <a href="#diadiem">📍 Địa điểm</a>
+
+        <a href="#amthuc">🍴 Ẩm thực</a>
+
+        <a href="#lichtrinh">▦ Lịch trình</a>
+
+        <a href="#luuy">♡ Lưu ý</a>
+
+        <a href="#lienhe">✉ Liên hệ</a>
+
+    </nav>
+
+</header>
+
+<!-- BANNER -->
+
+<section class="banner" id="trangchu">
+
+    <h1>Khám phá<br>Vũng Tàu ♡</h1>
+
+    <p>
+
+        "Thiên đường biển xanh<br>
+
+        giữa lòng miền Nam"
+
+    </p>
+
+    <a href="#diadiem">Khám phá ngay</a>
+
+</section>
+
+<div class="container">
+
+<div class="main-layout">
+
+<!-- CỘT TRÁI -->
+
+<div class="column">
+
+    <!-- TOP 3 -->
+
+    <section class="box" id="diadiem">
+
+        <h2 class="title">📍 Top 3 Địa Điểm Nổi Bật</h2>
+
+        <div class="places">
+
+            <div class="place">
+
+                <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21"
+
+                     alt="Bãi Sau">
+
+                <h3>Bãi Sau</h3>
+
+                <p>
+
+                    Bãi biển rộng, thích hợp
+
+                    để tắm biển và vui chơi.
+
+                </p>
+
+            </div>
+
+            <div class="place">
+
+                <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b"
+
+                     alt="Hải Đăng">
+
+                <h3>Hải Đăng Vũng Tàu</h3>
+
+                <p>
+
+                    Ngắm nhìn thành phố
+
+                    từ trên cao.
+
+                </p>
+
+            </div>
+
+            <div class="place">
+
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b"
+
+                     alt="Tượng Chúa">
+
+                <h3>Tượng Chúa Kitô</h3>
+
+                <p>
+
+                    Công trình nổi tiếng
+
+                    với cảnh đẹp tuyệt vời.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- GÓP Ý -->
+
+    <section class="box">
+
+        <h2 class="title">✉ Góp Ý Cho Chúng Tôi</h2>
+
+        <form>
+
+            <label>Họ và tên:</label>
+
+            <input type="text" placeholder="Nhập họ và tên">
+
+            <label>Email:</label>
+
+            <input type="email" placeholder="Nhập email">
+
+            <label>Nội dung:</label>
+
+            <textarea rows="3"
+
+            placeholder="Nhập nội dung góp ý"></textarea>
+
+            <button type="button"
+
+            onclick="alert('Cảm ơn bạn đã góp ý!')">
+
+                Gửi góp ý
+
+            </button>
+
+        </form>
+
+    </section>
+
+</div>
+
+<!-- CỘT GIỮA -->
+
+<div class="column">
+
+    <!-- MÓN ĂN -->
+
+    <section class="box" id="amthuc">
+
+        <h2 class="title">🍴 Món Ngon Đặc Sản</h2>
+
+        <div class="food">
+
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554"
+
+                 alt="Bánh khọt">
+
+            <div>
+
+                <h3>Bánh khọt Vũng Tàu</h3>
+
+                <p>Vàng giòn, thơm ngon, đậm đà hương vị.</p>
+
+            </div>
+
+        </div>
+
+        <div class="food">
+
+            <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd"
+
+                 alt="Lẩu cá">
+
+            <div>
+
+                <h3>Lẩu cá đuối</h3>
+
+                <p>Đậm đà, hấp dẫn, hương vị đặc trưng.</p>
+
+            </div>
+
+        </div>
+
+        <div class="food">
+
+            <img src="https://images.unsplash.com/photo-1559737558-2f5a35f4523b"
+
+                 alt="Hải sản">
+
+            <div>
+
+                <h3>Hải sản tươi sống</h3>
+
+                <p>Tươi ngon, phong phú và hấp dẫn.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- LỊCH TRÌNH -->
+
+    <section class="box" id="lichtrinh">
+
+        <h2 class="title">▦ Lịch Trình Gợi Ý (1 Ngày)</h2>
+
+        <table>
+
+            <tr>
+
+                <th>Thời gian</th>
+
+                <th>Hoạt động</th>
+
+            </tr>
+
+            <tr>
+
+                <td>07:00</td>
+
+                <td>Khởi hành đến Vũng Tàu.</td>
+
+            </tr>
+
+            <tr>
+
+                <td>09:00</td>
+
+                <td>Tham quan Tượng Chúa Kitô Vua.</td>
+
+            </tr>
+
+            <tr>
+
+                <td>10:00</td>
+
+                <td>Tham quan Bãi Sau.</td>
+
+            </tr>
+
+            <tr>
+
+                <td>11:00</td>
+
+                <td>Thưởng thức bánh khọt.</td>
+
+            </tr>
+
+            <tr>
+
+                <td>13:00</td>
+
+                <td>Ăn trưa với hải sản.</td>
+
+            </tr>
+
+            <tr>
+
+                <td>14:00</td>
+
+                <td>Tham quan Hải Đăng Vũng Tàu.</td>
+
+            </tr>
+
+            <tr>
+
+                <td>16:00</td>
+
+                <td>Ngắm biển và chụp ảnh.</td>
+
+            </tr>
+
+        </table>
+
+    </section>
+
+</div>
+
+<!-- CỘT PHẢI -->
+
+<div class="column">
+
+    <!-- LƯU Ý -->
+
+    <section class="box" id="luuy">
+
+        <h2 class="title">♡ Lưu Ý Khi Đi Du Lịch</h2>
+
+        <div class="tips">
+
+            <ul>
+
+                <li>Mang theo kem chống nắng, nón và nước uống.</li>
+
+                <li>Giữ gìn vệ sinh, không xả rác.</li>
+
+                <li>Chú ý an toàn khi tắm biển.</li>
+
+                <li>Chuẩn bị trang phục phù hợp.</li>
+
+                <li>Tìm hiểu giá cả trước khi sử dụng dịch vụ.</li>
+
+                <li>Bảo quản đồ dùng cá nhân cẩn thận.</li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+    <!-- BẢN ĐỒ -->
+
+    <section class="box">
+
+        <h2 class="title">📍 Bản Đồ Du Lịch Vũng Tàu</h2>
+
+        <div class="map">
+
+            <iframe
+
+                src="https://maps.google.com/maps?q=Vung%20Tau&t=&z=13&ie=UTF8&iwloc=&output=embed"
+
+                loading="lazy"
+
+                title="Bản đồ Vũng Tàu">
+
+            </iframe>
+
+        </div>
+
+    </section>
+
+    <!-- LIÊN HỆ -->
+
+    <section class="box contact" id="lienhe">
+
+        <h2 class="title">✉ Liên Hệ Với Chúng Tôi</h2>
+
+        <a href="#trangchu">🌐 Du lịch Vũng Tàu</a>
+
+        <a href="https://www.facebook.com/">
+
+            🔵 Fanpage du lịch
+
+        </a>
+
+        <a href="https://www.youtube.com/">
+
+            ▶ Khám phá Vũng Tàu
+
+        </a>
+
+        <p style="margin-top:15px; color:#e78db3;">
+
+            🌴 Vũng Tàu - Đi là mê!
+
+        </p>
+
+    </section>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CHÂN TRANG -->
+
+<footer>
+
+    <h2>🌊 Vũng Tàu - Đi là mê!</h2>
+
+    <p>Khám phá vẻ đẹp thành phố biển Vũng Tàu.</p>
+
+    <p>© 2026 Khám phá du lịch Vũng Tàu</p>
+
+    <p>Website được thực hiện phục vụ học tập.</p>
+
+</footer>
+
+</body>
+
+</html>
